@@ -20,8 +20,6 @@ export const useAuthStore = create<AuthState>()(
       isAdmin: false,
 
       setAuth: (user, token) => {
-        localStorage.setItem('token', token);
-        localStorage.setItem('user', JSON.stringify(user));
         set({
           user,
           token,
@@ -31,8 +29,6 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: () => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
         set({
           user: null,
           token: null,
